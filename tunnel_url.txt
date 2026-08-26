@@ -1,0 +1,2 @@
+PUBLIC_URL=https://gif-spent-blank-symantec.trycloudflare.com
+LOCAL_URL=http://127.0.0.1:5000

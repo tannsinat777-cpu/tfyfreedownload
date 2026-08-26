@@ -1,0 +1,10 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.git
+.github
+downloads/*
+!downloads/.gitkeep
+bin/
+*.bat
