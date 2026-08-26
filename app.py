@@ -58,8 +58,10 @@ def save_config(cfg):
 
 app_config = load_config()
 
+STATIC_DIR = BASE_DIR / "static"
+
 # Flask Setup
-app = Flask(__name__, static_folder="static", static_url_path="")
+app = Flask(__name__, static_folder=str(STATIC_DIR), static_url_path="")
 CORS(app)
 
 # In-memory Task and History State
@@ -128,8 +130,13 @@ def format_count(count):
         return str(count)
 
 @app.route("/")
+@app.route("/index.html")
 def index():
-    return send_from_directory("static", "index.html")
+    if (STATIC_DIR / "index.html").exists():
+        return send_from_directory(str(STATIC_DIR), "index.html")
+    if os.path.exists("static/index.html"):
+        return send_from_directory("static", "index.html")
+    return "<h1>TFY FreeDownloader Server is Running!</h1><p>⚠️ Missing static/index.html on server. Please ensure the 'static' folder is committed to your repository.</p>", 200
 
 @app.route("/api/info", methods=["POST"])
 def get_video_info():
